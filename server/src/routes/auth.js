@@ -1,0 +1,2 @@
+import {Router} from 'express'; import rateLimit from 'express-rate-limit'; import {register,login,refresh,logout} from '../controllers/authController.js';
+const r=Router(); const authLimiter=rateLimit({windowMs:15*60*1000,max:20,standardHeaders:true,legacyHeaders:false,message:{success:false,message:'Too many authentication attempts. Try again later.'}}); r.post('/register',authLimiter,register);r.post('/login',authLimiter,login);r.post('/refresh',refresh);r.post('/logout',logout);export default r;

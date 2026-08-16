@@ -1,0 +1,3 @@
+import Assessment from '../models/Assessment.js'; import {asyncHandler,fail,ok} from '../utils/api.js';
+export const create=asyncHandler(async(req,res)=>{const {resource,title,subject,score,totalMarks,timeTaken}=req.body;if(score>totalMarks)throw fail('Score cannot exceed total marks');const a=await Assessment.create({student:req.auth.sub,resource,title,subject,score,totalMarks,timeTaken});return ok(res,{assessment:a},201);});
+export const mine=asyncHandler(async(req,res)=>ok(res,{assessments:await Assessment.find({student:req.auth.sub}).populate('resource','title').sort({attemptedAt:-1}).limit(100)}));

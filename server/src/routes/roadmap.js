@@ -1,0 +1,1 @@
+import { Router } from 'express'; import { authenticate } from '../middleware/auth.js'; import { me } from '../controllers/roadmapController.js'; const r=Router(); r.use(authenticate); r.get('/me',me); export default r;

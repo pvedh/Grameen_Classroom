@@ -1,0 +1,3 @@
+import User from '../models/User.js'; import {asyncHandler,fail,ok} from '../utils/api.js';
+export const me=asyncHandler(async(req,res)=>{const user=await User.findById(req.auth.sub);if(!user)throw fail('User not found',404);return ok(res,{user});});
+export const updateProfile=asyncHandler(async(req,res)=>{const allowed=['name','grade','subjects','learningPace','learningGoal','preferredLanguage','weeklyStudyGoal'];const update={};for(const k of allowed)if(req.body[k]!==undefined)update[k]=req.body[k];const user=await User.findByIdAndUpdate(req.auth.sub,update,{new:true,runValidators:true});return ok(res,{user});});

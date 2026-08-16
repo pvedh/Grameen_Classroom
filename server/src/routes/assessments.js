@@ -1,0 +1,1 @@
+import {Router} from 'express';import {authenticate} from '../middleware/auth.js';import {create,mine} from '../controllers/assessmentController.js';const r=Router();r.use(authenticate);r.post('/',create);r.get('/me',mine);export default r;

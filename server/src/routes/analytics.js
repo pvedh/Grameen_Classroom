@@ -1,0 +1,1 @@
+import {Router} from 'express';import {authenticate,authorize} from '../middleware/auth.js';import {student,admin,track} from '../controllers/analyticsController.js';const r=Router();r.use(authenticate);r.get('/me',student);r.post('/activity',track);r.get('/admin',authorize('admin'),admin);export default r;

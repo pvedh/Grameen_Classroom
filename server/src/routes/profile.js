@@ -1,0 +1,1 @@
+import {Router} from 'express'; import {authenticate} from '../middleware/auth.js'; import {me,updateProfile} from '../controllers/profileController.js'; const r=Router();r.use(authenticate);r.get('/me',me);r.patch('/me',updateProfile);export default r;

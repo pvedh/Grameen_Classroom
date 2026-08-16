@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { authenticate, authorize } from '../middleware/auth.js';
+import { list, search, create, publish, track, providers } from '../controllers/resourceController.js';
+const r = Router();
+r.get('/', list);
+r.get('/providers', providers);
+r.use(authenticate);
+r.post('/search', search);
+r.post('/', authorize('teacher', 'admin'), create);
+r.patch('/:id/publish', authorize('teacher', 'admin'), publish);
+r.post('/:id/activity', track);
+export default r;
